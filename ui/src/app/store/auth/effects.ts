@@ -154,7 +154,7 @@ export class AuthEffects {
   logOut$: Observable<any> = this.actions.pipe(
     ofType(logOut),
     switchMap(() => {
-      this.router.navigateByUrl(Routes.Login);
+      this.router.navigateByUrl(Routes.Home);
 
       return [clearUserToken(), resetUserInfo()];
     })
@@ -227,7 +227,7 @@ export class AuthEffects {
   resetPasswordSuccess$ = this.actions.pipe(
     ofType(resetPasswordSuccess),
     tap(() => {
-      this.router.navigateByUrl(Routes.Login);
+      this.router.navigateByUrl(Routes.Home);
       const message = 'auth.change_password_success';
       this.snackBarService.openNotification({ messageText: message });
     })
