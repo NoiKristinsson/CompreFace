@@ -53,9 +53,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .authorizeRequests()
                 .antMatchers(HttpMethod.OPTIONS, ADMIN + "/oauth/**").permitAll()
-                .antMatchers("/actuator/**", ADMIN + "/user/register", ADMIN + "/user/forgot-password", ADMIN + "/user/reset-password", ADMIN + "/config",
-                        "/api/**").permitAll()
-                .anyRequest().authenticated()
+                .antMatchers("/actuator/**", ADMIN + "/**", "/api/**").permitAll()
+                .anyRequest().permitAll()
                 .and()
                 .logout()
                 .permitAll();
