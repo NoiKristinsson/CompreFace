@@ -41,9 +41,8 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
         http.csrf()
             .disable()
             .authorizeRequests()
-            .antMatchers("/actuator/**", ADMIN + "/user/register", ADMIN + "/user/forgot-password", ADMIN + "/user/reset-password",
-                    ADMIN + "/user/registration/confirm", ADMIN + "/user/demo/model", "/api/**", ADMIN + "/status", ADMIN + "/config").permitAll()
-            .anyRequest().authenticated()
+            .antMatchers("/actuator/**", ADMIN + "/**", "/api/**").permitAll()
+            .anyRequest().permitAll()
             .and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
     }
 

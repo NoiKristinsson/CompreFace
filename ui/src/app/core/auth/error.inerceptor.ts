@@ -40,7 +40,7 @@ export class ErrorInterceptor implements HttpInterceptor {
       catchError((response: any): Observable<HttpEvent<any>> => {
         if (response instanceof HttpErrorResponse) {
           if (response.status === 401) {
-            this.authService.logOut();
+            return throwError(response);
           } else if (response.status === 502) {
             combineLatest([this.authService.currentUserId$, this.serverStatus$])
               .pipe(

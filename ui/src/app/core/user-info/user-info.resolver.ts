@@ -22,7 +22,7 @@ import { take } from 'rxjs/operators';
 
 import { AppState } from '../../store';
 import { selectUserId } from '../../store/userInfo/selectors';
-import { getUserInfo } from '../../store/userInfo/action';
+import { getUserInfoSuccess } from '../../store/userInfo/action';
 
 @Injectable({ providedIn: 'root' })
 export class UserInfoResolver implements Resolve<boolean> {
@@ -36,7 +36,19 @@ export class UserInfoResolver implements Resolve<boolean> {
     return new Promise<boolean>(resolve => {
       this.loggedUserId$.pipe(take(1)).subscribe(userId => {
         if (!userId) {
-          this.store.dispatch(getUserInfo());
+          this.store.dispatch(
+            getUserInfoSuccess({
+              user: {
+                guid: 'guest-guid',
+                email: 'guest@compreface.ai',
+                password: null,
+                firstName: 'Guest',
+                lastName: 'User',
+                avatar: null,
+                userId: 'guest',
+              },
+            })
+          );
         }
         return resolve(true);
       });

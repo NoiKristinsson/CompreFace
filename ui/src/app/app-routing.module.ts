@@ -82,8 +82,8 @@ const routes: Routes = [
       { path: '', loadChildren: () => import('./pages/password-recovery/password-recovery.module').then(m => m.PasswordRecoveryModule) },
     ],
   },
-  { path: 'login', loadChildren: () => import('./pages/login/login.module').then(m => m.LoginModule) },
-  { path: 'sign-up', loadChildren: () => import('./pages/sign-up/sign-up.module').then(m => m.SignUpModule) },
+  { path: 'login', pathMatch: 'full', redirectTo: '/' },
+  { path: 'sign-up', pathMatch: 'full', redirectTo: '/' },
   { path: '**', redirectTo: '/' },
 ];
 

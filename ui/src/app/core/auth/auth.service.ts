@@ -88,14 +88,14 @@ export class AuthService {
 
   logOut(): void {
     const url: string = this.router.url;
-    const queryParam = url === Routes.Login ? {} : { queryParams: { redirect: url } };
+    const queryParam = url === Routes.Home ? {} : { queryParams: { redirect: url } };
 
     this.clearUserToken();
-    this.router.navigate([Routes.Login], { ...queryParam });
+    this.router.navigate([Routes.Home], { ...queryParam });
   }
 
   navigateToLogin(): void {
-    this.router.navigate([Routes.Login]);
+    this.router.navigate([Routes.Home]);
   }
 
   changePassword(oldPassword: string, newPassword: string): Observable<any> {
